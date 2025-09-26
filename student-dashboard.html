@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Class Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>📚 Student Dashboard</h2>
+            </div>
+            <div class="nav-menu">
+                <span class="welcome-text">Welcome, <span id="studentName">Taofeek Olami</span></span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Your Attendance Dashboard</h1>
+            <button class="btn btn-primary" onclick="showMarkAttendanceModal()">✓ Mark Attendance</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3 id="totalAttended">28</h3>
+                    <p>Classes Attended</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3 id="totalClasses">32</h3>
+                    <p>Total Classes</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3 id="attendanceRate">87.5%</h3>
+                    <p>Attendance Rate</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3 id="streak">5</h3>
+                    <p>Current Streak</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="attendance-history">
+            <h2>Recent Attendance History</h2>
+            <div class="history-table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Course Code</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- History will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div id="markAttendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Your Attendance</h3>
+                <span class="close" onclick="closeMarkAttendanceModal()">&times;</span>
+            </div>
+            <div class="token-input-section">
+                <p class="instruction-text">Enter the attendance token provided by your lecturer</p>
+                <form id="markAttendanceForm" class="modal-form">
+                    <div class="form-group">
+                        <label for="attendanceToken">Attendance Token</label>
+                        <input type="text" id="attendanceToken" name="attendanceToken" 
+                               placeholder="Enter 6-digit token" maxlength="6" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeMarkAttendanceModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Mark Attendance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h3>Attendance Marked Successfully!</h3>
+                <div id="successDetails" class="success-details">
+                    <!-- Success details will be populated -->
+                </div>
+                <button class="btn btn-primary" onclick="closeSuccessModal()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="student-script.js"></script>
+</body>
+</html>
